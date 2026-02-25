@@ -23,3 +23,4 @@ Customer-specific adaptations, especially for `app/lines.json` and `app/theme.cs
 2. **NO BRANCH SWITCHING:** Do not switch branches autonomously. Stay in the branch you were invoked in.
 3. **PULL REQUESTS ONLY:** All modifications to the `main` branch MUST be proposed via Pull Requests (PRs).
 4. **CUSTOMER BRANCH WORKFLOW:** Customer branches are updated by merging changes from `main` after PRs to `main` are completed. Do not handle this merge on your own unless specifically instructed.
+5. **NO HARDCODING DATA IN SCRIPTS:** Configuration of lines, stations, and offsets must be entirely dynamic and driven data parsed by `app/lines.json`. Never hardcode `lineOrder` or `coordinateMap` logic bound to specific line IDs or station IDs within the logic in `app/script.js` or CSS files.

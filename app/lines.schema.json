@@ -22,6 +22,22 @@
                 "description"
             ],
             "additionalProperties": false
+        },
+        "coordinates": {
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": "number"
+                },
+                "y": {
+                    "type": "number"
+                }
+            },
+            "required": [
+                "x",
+                "y"
+            ],
+            "additionalProperties": false
         }
     },
     "properties": {
@@ -48,13 +64,17 @@
                     },
                     "action": {
                         "$ref": "#/definitions/action"
+                    },
+                    "coordinates": {
+                        "$ref": "#/definitions/coordinates"
                     }
                 },
                 "required": [
                     "id",
                     "title",
                     "subtitle",
-                    "description"
+                    "description",
+                    "coordinates"
                 ]
             }
         },

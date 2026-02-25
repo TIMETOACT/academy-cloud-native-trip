@@ -7,34 +7,9 @@ function handleAction(link) {
 }
 
 // --- DATA ---
-const fallbackData = {
-    "$schema": "./lines.schema.json",
-    "stations": [],
-    "lines": [],
-    "action": {
-        "link": "mailto:academy(at)atvantage.com?subject=Anfrage&body=Ich interessiere mich für eine individuelle Beratung.",
-        "description": "Email an ATVANTAGE Academy senden",
-        "title": "Beratung anfragen"
-    }
-};
-
-const lineOrder = ["42", "1010", "1024", "8080", "1337"];
-
-const coordinateMap = {
-    "pipeline-platz": { x: 0.1, y: 0.28 },
-    "api-allee": { x: 0.35, y: 0.28 },
-    "ng-zone": { x: 0.55, y: 0.48 },
-    "docker-dock": { x: 0.75, y: 0.28 },
-    "podstetten": { x: 0.9, y: 0.28 },
-    "lambda-lane": { x: 0.1, y: 0.68 },
-    "mockstadt": { x: 0.3, y: 0.68 },
-    "springfield-ortseingang": { x: 0.52, y: 0.68 },
-    "springfield-clean-code-kreuz": { x: 0.65, y: 0.68 },
-    "supersonic-steig": { x: 0.45, y: 0.88 },
-    "topic-tor": { x: 0.75, y: 0.58 }
-};
-
-let activeData = fallbackData;
+let lineOrder = [];
+let coordinateMap = {};
+let activeData = { stations: [], lines: [], action: null };
 let zoomScale = 1.0;
 const canvas = document.getElementById('metroCanvas');
 const ctx = canvas.getContext('2d');
@@ -93,6 +68,15 @@ async function initData() {
         const response = await fetch('lines.json');
         if (response.ok) activeData = await response.json();
     } catch (e) { }
+
+    // Generate dynamic configurations from loaded data
+    lineOrder = activeData.lines.map(l => l.id);
+    activeData.stations.forEach(s => {
+        if (s.coordinates) {
+            coordinateMap[s.id] = s.coordinates;
+        }
+    });
+
     initLineColors();
     renderLegend();
 
@@ -249,9 +233,8 @@ function getBundle(stationId, dirKey, isArrival) {
     activeData.lines.forEach(l => {
         for (let i = 0; i < l.stations.length - 1; i++) {
             const s1 = l.stations[i], s2 = l.stations[i + 1];
-            const isSpecial = l.id === "1024" && s1 === "supersonic-steig" && s2 === "topic-tor";
-            if (!isArrival && s1 === stationId && getDirectionKey(coordinateMap[s1], coordinateMap[s2], isSpecial) === dirKey) bundle.push(l.id);
-            if (isArrival && s2 === stationId && getArrivalKey(coordinateMap[s1], coordinateMap[s2], isSpecial) === dirKey) bundle.push(l.id);
+            if (!isArrival && s1 === stationId && getDirectionKey(coordinateMap[s1], coordinateMap[s2]) === dirKey) bundle.push(l.id);
+            if (isArrival && s2 === stationId && getArrivalKey(coordinateMap[s1], coordinateMap[s2]) === dirKey) bundle.push(l.id);
         }
     });
     return [...new Set(bundle)].sort((a, b) => lineOrder.indexOf(a) - lineOrder.indexOf(b));
@@ -259,8 +242,7 @@ function getBundle(stationId, dirKey, isArrival) {
 function getLocalOffset(lineId, s1Id, s2Id, isArrival = false) {
     const p1 = coordinateMap[s1Id], p2 = coordinateMap[s2Id];
     if (!p1 || !p2) return 0;
-    const isSpecial = lineId === "1024" && s1Id === "supersonic-steig" && s2Id === "topic-tor";
-    const dirKey = isArrival ? getArrivalKey(p1, p2, isSpecial) : getDirectionKey(p1, p2, isSpecial);
+    const dirKey = isArrival ? getArrivalKey(p1, p2) : getDirectionKey(p1, p2);
     const bundle = getBundle(isArrival ? s2Id : s1Id, dirKey, isArrival);
     if (bundle.length <= 1) return 0;
     return (bundle.indexOf(lineId) - (bundle.length - 1) / 2) * 8;
@@ -329,34 +311,44 @@ function draw() {
         const col = getLineColor(line.id);
         ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         const p1_start = coordinateMap[line.stations[0]], p2_start = coordinateMap[line.stations[1]];
-        const isSpecialStart = line.id === "1024" && line.stations[0] === "supersonic-steig" && line.stations[1] === "topic-tor";
-        const dirKeyStart = getDirectionKey(p1_start, p2_start, isSpecialStart);
+        const dirKeyStart = getDirectionKey(p1_start, p2_start);
         const startBundle = getBundle(line.stations[0], dirKeyStart, false);
         const startOff = startBundle.length > 1 ? (lineOrder.indexOf(line.id) - (lineOrder.length - 1) / 2) * lineGap : 0;
         for (let i = 0; i < line.stations.length - 1; i++) {
             const s1 = line.stations[i], s2 = line.stations[i + 1], p1 = coordinateMap[s1], p2 = coordinateMap[s2];
             if (!p1 || !p2) continue;
             const offOut = getLocalOffset(line.id, s1, s2, false), offIn = getLocalOffset(line.id, s1, s2, true);
-            const isSpecial = line.id === "1024" && s1 === "supersonic-steig" && s2 === "topic-tor";
             ctx.beginPath();
             if (i === 0) {
-                const ext = line.id === "8080" ? 110 : line.id === "1024" ? 75 : 40;
+                // calculate dynamic starting line offset extending upwards
+                const index = lineOrder.indexOf(line.id);
+                // default base extension distance
+                let ext = 40;
+                if (index > -1) {
+                    ext += index * 35; // staggers the starting points individually
+                }
                 ctx.moveTo(p1.x * w + startOff, p1.y * h + startOff - ext);
                 ctx.lineTo(p1.x * w + startOff, p1.y * h + startOff);
                 ctx.lineTo(p1.x * w, p1.y * h);
             } else ctx.moveTo(p1.x * w, p1.y * h);
             ctx.lineTo(p1.x * w + offOut, p1.y * h + offOut);
-            drawMetroPath(ctx, p1.x * w, p1.y * h, p2.x * w, p2.y * h, cornerRadius, offOut, offIn, isSpecial);
+            drawMetroPath(ctx, p1.x * w, p1.y * h, p2.x * w, p2.y * h, cornerRadius, offOut, offIn, false);
             ctx.lineTo(p2.x * w, p2.y * h); ctx.stroke();
         }
     });
     activeData.lines.forEach(line => {
         const col = getLineColor(line.id);
         const p1 = coordinateMap[line.stations[0]]; if (!p1) return;
-        const p2 = coordinateMap[line.stations[1]], isSpecial = line.id === "1024" && line.stations[0] === "supersonic-steig" && line.stations[1] === "topic-tor";
-        const dirKey = getDirectionKey(p1, p2, isSpecial), startBundle = getBundle(line.stations[0], dirKey, false);
+        const p2 = coordinateMap[line.stations[1]];
+        const dirKey = getDirectionKey(p1, p2), startBundle = getBundle(line.stations[0], dirKey, false);
         const startOff = startBundle.length > 1 ? (lineOrder.indexOf(line.id) - (lineOrder.length - 1) / 2) * lineGap : 0;
-        const ext = line.id === "8080" ? 110 : line.id === "1024" ? 75 : 40, tx = p1.x * w + startOff, ty = p1.y * h + startOff - ext;
+        // Calculate the same dynamic extension for the label
+        const index = lineOrder.indexOf(line.id);
+        let ext = 40;
+        if (index > -1) {
+            ext += index * 35;
+        }
+        const tx = p1.x * w + startOff, ty = p1.y * h + startOff - ext;
         ctx.save(); ctx.font = 'bold 11px Space Grotesk'; const bw = ctx.measureText(line.id).width + 10; ctx.fillStyle = cBg; ctx.strokeStyle = col; ctx.lineWidth = 1.5; fillRoundRect(tx - bw / 2, ty - 8, bw, 16, 3); ctx.fillStyle = cText; ctx.textAlign = 'center'; ctx.fillText(line.id, tx, ty + 4); ctx.restore();
     });
     activeData.stations.forEach(s => {

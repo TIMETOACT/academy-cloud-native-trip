@@ -10,6 +10,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an DevOps – Spirit, Werkzeuge und Infrastruktur&body=Ich interessiere mich für den Kurs \"DevOps – Spirit, Werkzeuge und Infrastruktur\" (Haltestelle: Pipeline-Platz).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.1,
+                "y": 0.28
             }
         },
         {
@@ -21,6 +25,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Design von RESTful APIs&body=Ich interessiere mich für den Kurs \"Design von RESTful APIs\" (Haltestelle: API-Allee).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.35,
+                "y": 0.28
             }
         },
         {
@@ -32,6 +40,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java-Vertiefung&body=Ich interessiere mich für den Kurs \"Java-Vertiefung\" (Haltestelle: Lambda-Lane (über Garbage-Gasse)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.1,
+                "y": 0.68
             }
         },
         {
@@ -43,6 +55,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java – Automatisierte Tests&body=Ich interessiere mich für den Kurs \"Java – Automatisierte Tests\" (Haltestelle: Mockstadt (am Testfalltor)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.3,
+                "y": 0.68
             }
         },
         {
@@ -54,6 +70,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Grundlagen mit REST & JPA&body=Ich interessiere mich für den Kurs \"Spring Boot – Grundlagen mit REST & JPA\" (Haltestelle: Springfield (Ortseingang)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.52,
+                "y": 0.68
             }
         },
         {
@@ -65,6 +85,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Vertiefung&body=Ich interessiere mich für den Kurs \"Spring Boot – Vertiefung\" (Haltestelle: Springfield (Clean-Code-Kreuz)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.65,
+                "y": 0.68
             }
         },
         {
@@ -76,6 +100,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Quarkus – Grundlagen mit REST und JPA&body=Ich interessiere mich für den Kurs \"Quarkus – Grundlagen mit REST und JPA\" (Haltestelle: Supersonic-Steig (Am DevMode-Dock)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.45,
+                "y": 0.88
             }
         },
         {
@@ -87,6 +115,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Event-basierte Kommunikation mit Kafka&body=Ich interessiere mich für den Kurs \"Event-basierte Kommunikation mit Kafka\" (Haltestelle: Zum Topic-Tor).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.75,
+                "y": 0.58
             }
         },
         {
@@ -98,6 +130,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Grundlagen: Docker-Container für Entwickler&body=Ich interessiere mich für den Kurs \"Grundlagen: Docker-Container für Entwickler\" (Haltestelle: Am Docker-Dock).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.75,
+                "y": 0.28
             }
         },
         {
@@ -109,6 +145,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Kubernetes und OpenShift für Entwickler&body=Ich interessiere mich für den Kurs \"Kubernetes und OpenShift für Entwickler\" (Haltestelle: Podstetten (Containerhof)).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.9,
+                "y": 0.28
             }
         },
         {
@@ -120,6 +160,10 @@
                 "link": "mailto:academy(at)atvantage.com?subject=Interesse an Angular-Grundlagen&body=Ich interessiere mich für den Kurs \"Angular-Grundlagen\" (Haltestelle: NG-Zone).",
                 "description": "Email an ATVANTAGE Academy senden",
                 "title": "Das interessiert mich"
+            },
+            "coordinates": {
+                "x": 0.55,
+                "y": 0.48
             }
         }
     ],
