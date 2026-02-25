@@ -9,11 +9,18 @@
                     "type": "string",
                     "pattern": "^(mailto:|https?://)"
                 },
+                "title": {
+                    "type": "string"
+                },
                 "description": {
                     "type": "string"
                 }
             },
-            "required": ["link", "description"],
+            "required": [
+                "link",
+                "title",
+                "description"
+            ],
             "additionalProperties": false
         }
     },

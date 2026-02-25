@@ -8,178 +8,190 @@ function handleAction(link) {
 
 // --- DATA ---
 const fallbackData = {
-    "$schema": "./lines.schema.json",
-    "stations": [
-        {
-            "id": "pipeline-platz",
-            "title": "Pipeline-Platz",
-            "subtitle": "DevOps – Spirit, Werkzeuge und Infrastruktur",
-            "description": "Lerne die Grundlagen von DevOps, CI/CD und Cloud-Native-Entwicklung – praxisnah mit den Tools und Prozessen der HUK. In einem durchgängigen Beispielprojekt (Frontend/Backend) baust du eine CI/CD-Pipeline vom Quellcode zum gebauten Artefakt auf. Ideal für Entwickler, die moderne Build-Prozesse verstehen und anwenden wollen. Mit Fokus auf Git, Maven/NPM, Jenkins und Nexus.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an DevOps – Spirit, Werkzeuge und Infrastruktur&body=Ich interessiere mich für den Kurs \"DevOps – Spirit, Werkzeuge und Infrastruktur\" (Haltestelle: Pipeline-Platz).",
-                "description": "Das interessiert mich"
+        "$schema": "./lines.schema.json",
+        "stations": [
+            {
+                "id": "pipeline-platz",
+                "title": "Pipeline-Platz",
+                "subtitle": "DevOps – Spirit, Werkzeuge und Infrastruktur",
+                "description": "Lerne die Grundlagen von DevOps, CI/CD und Cloud-Native-Entwicklung – praxisnah mit den Tools und Prozessen der HUK. In einem durchgängigen Beispielprojekt (Frontend/Backend) baust du eine CI/CD-Pipeline vom Quellcode zum gebauten Artefakt auf. Ideal für Entwickler, die moderne Build-Prozesse verstehen und anwenden wollen. Mit Fokus auf Git, Maven/NPM, Jenkins und Nexus.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an DevOps – Spirit, Werkzeuge und Infrastruktur&body=Ich interessiere mich für den Kurs \"DevOps – Spirit, Werkzeuge und Infrastruktur\" (Haltestelle: Pipeline-Platz).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "api-allee",
+                "title": "API-Allee",
+                "subtitle": "Design von RESTful APIs",
+                "description": "Tauche in die Grundlagen moderner REST-APIs ein – von den Prinzipien bis zur Praxis. Du lernst, REST-konforme Schnittstellen im Kontext von Microservices zu designen und mit OpenAPI zu dokumentieren. Dabei berücksichtigen wir auch die REST-Guidelines und Architekturvorgaben der HUK. Ideal für Entwickler, die saubere, wartbare und zukunftsfähige APIs erstellen wollen.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Design von RESTful APIs&body=Ich interessiere mich für den Kurs \"Design von RESTful APIs\" (Haltestelle: API-Allee).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "lambda-lane",
+                "title": "Lambda-Lane (über Garbage-Gasse)",
+                "subtitle": "Java-Vertiefung",
+                "description": "In den weiterführenden Entwickler-Kursen ist es wichtig, dass Du die Sprachgrundlagen beherrschst. Dieser Kurs findet sehr individuell statt, abhängig von den Anwesenden. So können Java-Grundlagen aufgefrischt, spezielle (oft problematische) Sprach-Features geübt und weiterführende Konzepte bzw. Funktionen kennengelernt werden. Das Ziel des Kurses ist, für die anstehenden Kurse (Spring Boot, Quarkus) fit zu sein.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java-Vertiefung&body=Ich interessiere mich für den Kurs \"Java-Vertiefung\" (Haltestelle: Lambda-Lane (über Garbage-Gasse)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "mockstadt",
+                "title": "Mockstadt (am Testfalltor)",
+                "subtitle": "Java – Automatisierte Tests",
+                "description": "Gute Tests sind das Rückgrat stabiler Software – besonders in CI/CD-Pipelines. In diesem Modul lernst du, mit JUnit, Mockito, AssertJ und Cucumber aussagekräftige, wartbare Tests zu schreiben. Du verstehst die Testpyramide, übst Test Driven Development und entwickelst praxisnah eigene Testfälle. Ideal für Java-Entwickler, die Qualität systematisch sichern wollen. Auch dieser Kurs ist vorbereitend auf Spring-Boot- bzw. Quarkus-Seminare.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java – Automatisierte Tests&body=Ich interessiere mich für den Kurs \"Java – Automatisierte Tests\" (Haltestelle: Mockstadt (am Testfalltor)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "springfield-ortseingang",
+                "title": "Springfield (Ortseingang)",
+                "subtitle": "Spring Boot – Grundlagen mit REST & JPA",
+                "description": "In diesem praxisnahen Modul entwickelst Du mit Spring Boot eine vollständige REST-API – inklusive Datenbankanbindung mit JPA. Die Entwicklung erfolgt dabei weitestgehend Test-Driven. Du lernst die Kernkonzepte von Spring Web MVC kennen, strukturierst sauberen Code in einer Schichtenarchitektur und berücksichtigst die Anforderungen an Cloud-Native-Anwendungen.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Grundlagen mit REST & JPA&body=Ich interessiere mich für den Kurs \"Spring Boot – Grundlagen mit REST & JPA\" (Haltestelle: Springfield (Ortseingang)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "springfield-clean-code-kreuz",
+                "title": "Springfield (Clean-Code-Kreuz)",
+                "subtitle": "Spring Boot – Vertiefung",
+                "description": "In diesem Modul vertiefst du deine Spring-Boot-Kenntnisse und optimierst Deinen Code nach Clean-Code-Prinzipien. Du lernst die Fallstricke bei der Implementierung von Spring-Boot-Tests sowie moderne Konzepte wie Events und AOP gezielt einzusetzen.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Vertiefung&body=Ich interessiere mich für den Kurs \"Spring Boot – Vertiefung\" (Haltestelle: Springfield (Clean-Code-Kreuz)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "supersonic-steig",
+                "title": "Supersonic-Steig (Am DevMode-Dock)",
+                "subtitle": "Quarkus – Grundlagen mit REST und JPA",
+                "description": "In diesem praxisorientierten Modul baust Du mit Quarkus eine vollständige REST-API – inklusive nahtloser Datenbankintegration über JPA. Die Umsetzung erfolgt dabei überwiegend testgetrieben. Du berücksichtigst die Prinzipien von Cloud-Native-Anwendungen.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Quarkus – Grundlagen mit REST und JPA&body=Ich interessiere mich für den Kurs \"Quarkus – Grundlagen mit REST und JPA\" (Haltestelle: Supersonic-Steig (Am DevMode-Dock)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "topic-tor",
+                "title": "Zum Topic-Tor",
+                "subtitle": "Event-basierte Kommunikation mit Kafka",
+                "description": "Entdecke, wie Microservices effizient über Kafka kommunizieren. Du lernst die Konzepte von Kafka und die Konsequenzen für das Design des Nachrichtenversands sowie die Fehlerbehandlung. Der Kurs ist für Spring-Boot- sowie Quarkus-Entwickler verfügbar.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Event-basierte Kommunikation mit Kafka&body=Ich interessiere mich für den Kurs \"Event-basierte Kommunikation mit Kafka\" (Haltestelle: Zum Topic-Tor).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "docker-dock",
+                "title": "Am Docker-Dock",
+                "subtitle": "Grundlagen: Docker-Container für Entwickler",
+                "description": "Hier lernst Du die Grundlagen der Containerisierung und von Docker kennen. Du erörterst den Mehrwert von Containern in modernen DevOps-Umgebungen. In den Übungen baust Du eigene Images und integrierst sie in CI/CD-Pipelines.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Grundlagen: Docker-Container für Entwickler&body=Ich interessiere mich für den Kurs \"Grundlagen: Docker-Container für Entwickler\" (Haltestelle: Am Docker-Dock).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "podstetten",
+                "title": "Podstetten (Containerhof)",
+                "subtitle": "Kubernetes und OpenShift für Entwickler",
+                "description": "Lerne, Anwendungscontainer in OpenShift zu deployen – praxisnah in der HUK-Umgebung. Du lernst die wichtigsten Kubernetes-Ressourcen kennen und baust automatisierte CI/CD-Pipelines.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Kubernetes und OpenShift für Entwickler&body=Ich interessiere mich für den Kurs \"Kubernetes und OpenShift für Entwickler\" (Haltestelle: Podstetten (Containerhof)).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
+            },
+            {
+                "id": "ng-zone",
+                "title": "NG-Zone",
+                "subtitle": "Angular-Grundlagen",
+                "description": "In diesem Seminar lernst du die Grundlagen von Typescript, NPM und Angular kennen. Du entwickelst eigene Komponenten, nutzt Datenbindung, Services, RxJS und automatisierte Tests.",
+                "action": {
+                    "link": "mailto:academy(at)atvantage.com?subject=Interesse an Angular-Grundlagen&body=Ich interessiere mich für den Kurs \"Angular-Grundlagen\" (Haltestelle: NG-Zone).",
+                    "description": "Email an ATVANTAGE Academy senden",
+                    "title": "Das interessiert mich"
+                }
             }
-        },
-        {
-            "id": "api-allee",
-            "title": "API-Allee",
-            "subtitle": "Design von RESTful APIs",
-            "description": "Tauche in die Grundlagen moderner REST-APIs ein – von den Prinzipien bis zur Praxis. Du lernst, REST-konforme Schnittstellen im Kontext von Microservices zu designen und mit OpenAPI zu dokumentieren. Dabei berücksichtigen wir auch die REST-Guidelines und Architekturvorgaben der HUK. Ideal für Entwickler, die saubere, wartbare und zukunftsfähige APIs erstellen wollen.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Design von RESTful APIs&body=Ich interessiere mich für den Kurs \"Design von RESTful APIs\" (Haltestelle: API-Allee).",
-                "description": "Das interessiert mich"
+        ],
+        "lines": [
+            {
+                "id": "42",
+                "name": "DevOps-Grundlagen",
+                "stations": [
+                    "pipeline-platz",
+                    "api-allee",
+                    "docker-dock",
+                    "podstetten"
+                ]
+            },
+            {
+                "id": "8080",
+                "name": "Backend Developer (Spring)",
+                "color": "#6DB33F",
+                "stations": [
+                    "api-allee",
+                    "springfield-ortseingang",
+                    "springfield-clean-code-kreuz",
+                    "topic-tor",
+                    "docker-dock"
+                ]
+            },
+            {
+                "id": "1024",
+                "name": "Backend Developer (Quarkus)",
+                "color": "#4695EB",
+                "stations": [
+                    "api-allee",
+                    "supersonic-steig",
+                    "topic-tor",
+                    "docker-dock"
+                ]
+            },
+            {
+                "id": "1010",
+                "name": "Frontend Developer",
+                "color": "#E40035",
+                "stations": [
+                    "api-allee",
+                    "ng-zone",
+                    "docker-dock"
+                ]
+            },
+            {
+                "id": "1337",
+                "name": "Java-Auffrischung",
+                "stations": [
+                    "lambda-lane",
+                    "mockstadt",
+                    "api-allee"
+                ]
             }
-        },
-        {
-            "id": "lambda-lane",
-            "title": "Lambda-Lane (über Garbage-Gasse)",
-            "subtitle": "Java-Vertiefung",
-            "description": "In den weiterführenden Entwickler-Kursen ist es wichtig, dass Du die Sprachgrundlagen beherrschst. Dieser Kurs findet sehr individuell statt, abhängig von den Anwesenden. So können Java-Grundlagen aufgefrischt, spezielle (oft problematische) Sprach-Features geübt und weiterführende Konzepte bzw. Funktionen kennengelernt werden. Das Ziel des Kurses ist, für die anstehenden Kurse (Spring Boot, Quarkus) fit zu sein.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java-Vertiefung&body=Ich interessiere mich für den Kurs \"Java-Vertiefung\" (Haltestelle: Lambda-Lane (über Garbage-Gasse)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "mockstadt",
-            "title": "Mockstadt (am Testfalltor)",
-            "subtitle": "Java – Automatisierte Tests",
-            "description": "Gute Tests sind das Rückgrat stabiler Software – besonders in CI/CD-Pipelines. In diesem Modul lernst du, mit JUnit, Mockito, AssertJ und Cucumber aussagekräftige, wartbare Tests zu schreiben. Du verstehst die Testpyramide, übst Test Driven Development und entwickelst praxisnah eigene Testfälle. Ideal für Java-Entwickler, die Qualität systematisch sichern wollen. Auch dieser Kurs ist vorbereitend auf Spring-Boot- bzw. Quarkus-Seminare.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Java – Automatisierte Tests&body=Ich interessiere mich für den Kurs \"Java – Automatisierte Tests\" (Haltestelle: Mockstadt (am Testfalltor)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "springfield-ortseingang",
-            "title": "Springfield (Ortseingang)",
-            "subtitle": "Spring Boot – Grundlagen mit REST & JPA",
-            "description": "In diesem praxisnahen Modul entwickelst Du mit Spring Boot eine vollständige REST-API – inklusive Datenbankanbindung mit JPA. Die Entwicklung erfolgt dabei weitestgehend Test-Driven. Du lernst die Kernkonzepte von Spring Web MVC kennen, strukturierst sauberen Code in einer Schichtenarchitektur und berücksichtigst die Anforderungen an Cloud-Native-Anwendungen.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Grundlagen mit REST & JPA&body=Ich interessiere mich für den Kurs \"Spring Boot – Grundlagen mit REST & JPA\" (Haltestelle: Springfield (Ortseingang)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "springfield-clean-code-kreuz",
-            "title": "Springfield (Clean-Code-Kreuz)",
-            "subtitle": "Spring Boot – Vertiefung",
-            "description": "In diesem Modul vertiefst du deine Spring-Boot-Kenntnisse und optimierst Deinen Code nach Clean-Code-Prinzipien. Du lernst die Fallstricke bei der Implementierung von Spring-Boot-Tests sowie moderne Konzepte wie Events und AOP gezielt einzusetzen.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Spring Boot – Vertiefung&body=Ich interessiere mich für den Kurs \"Spring Boot – Vertiefung\" (Haltestelle: Springfield (Clean-Code-Kreuz)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "supersonic-steig",
-            "title": "Supersonic-Steig (Am DevMode-Dock)",
-            "subtitle": "Quarkus – Grundlagen mit REST und JPA",
-            "description": "In diesem praxisorientierten Modul baust Du mit Quarkus eine vollständige REST-API – inklusive nahtloser Datenbankintegration über JPA. Die Umsetzung erfolgt dabei überwiegend testgetrieben. Du berücksichtigst die Prinzipien von Cloud-Native-Anwendungen.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Quarkus – Grundlagen mit REST und JPA&body=Ich interessiere mich für den Kurs \"Quarkus – Grundlagen mit REST und JPA\" (Haltestelle: Supersonic-Steig (Am DevMode-Dock)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "topic-tor",
-            "title": "Zum Topic-Tor",
-            "subtitle": "Event-basierte Kommunikation mit Kafka",
-            "description": "Entdecke, wie Microservices effizient über Kafka kommunizieren. Du lernst die Konzepte von Kafka und die Konsequenzen für das Design des Nachrichtenversands sowie die Fehlerbehandlung. Der Kurs ist für Spring-Boot- sowie Quarkus-Entwickler verfügbar.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Event-basierte Kommunikation mit Kafka&body=Ich interessiere mich für den Kurs \"Event-basierte Kommunikation mit Kafka\" (Haltestelle: Zum Topic-Tor).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "docker-dock",
-            "title": "Am Docker-Dock",
-            "subtitle": "Grundlagen: Docker-Container für Entwickler",
-            "description": "Hier lernst Du die Grundlagen der Containerisierung und von Docker kennen. Du erörterst den Mehrwert von Containern in modernen DevOps-Umgebungen. In den Übungen baust Du eigene Images und integrierst sie in CI/CD-Pipelines.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Grundlagen: Docker-Container für Entwickler&body=Ich interessiere mich für den Kurs \"Grundlagen: Docker-Container für Entwickler\" (Haltestelle: Am Docker-Dock).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "podstetten",
-            "title": "Podstetten (Containerhof)",
-            "subtitle": "Kubernetes und OpenShift für Entwickler",
-            "description": "Lerne, Anwendungscontainer in OpenShift zu deployen – praxisnah in der HUK-Umgebung. Du lernst die wichtigsten Kubernetes-Ressourcen kennen und baust automatisierte CI/CD-Pipelines.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Kubernetes und OpenShift für Entwickler&body=Ich interessiere mich für den Kurs \"Kubernetes und OpenShift für Entwickler\" (Haltestelle: Podstetten (Containerhof)).",
-                "description": "Das interessiert mich"
-            }
-        },
-        {
-            "id": "ng-zone",
-            "title": "NG-Zone",
-            "subtitle": "Angular-Grundlagen",
-            "description": "In diesem Seminar lernst du die Grundlagen von Typescript, NPM und Angular kennen. Du entwickelst eigene Komponenten, nutzt Datenbindung, Services, RxJS und automatisierte Tests.",
-            "action": {
-                "link": "mailto:academy(at)atvantage.com?subject=Interesse an Angular-Grundlagen&body=Ich interessiere mich für den Kurs \"Angular-Grundlagen\" (Haltestelle: NG-Zone).",
-                "description": "Das interessiert mich"
-            }
+        ],
+        "action": {
+            "link": "mailto:academy(at)atvantage.com?subject=Anfrage&body=Ich interessiere mich für eine individuelle Beratung.",
+            "description": "Email an ATVANTAGE Academy senden",
+            "title": "Beratung anfragen"
         }
-    ],
-    "lines": [
-        {
-            "id": "42",
-            "name": "DevOps-Grundlagen",
-            "stations": [
-                "pipeline-platz",
-                "api-allee",
-                "docker-dock",
-                "podstetten"
-            ]
-        },
-        {
-            "id": "8080",
-            "name": "Backend Developer (Spring)",
-            "color": "#6DB33F",
-            "stations": [
-                "api-allee",
-                "springfield-ortseingang",
-                "springfield-clean-code-kreuz",
-                "topic-tor",
-                "docker-dock"
-            ]
-        },
-        {
-            "id": "1024",
-            "name": "Backend Developer (Quarkus)",
-            "color": "#4695EB",
-            "stations": [
-                "api-allee",
-                "supersonic-steig",
-                "topic-tor",
-                "docker-dock"
-            ]
-        },
-        {
-            "id": "1010",
-            "name": "Frontend Developer",
-            "color": "#E40035",
-            "stations": [
-                "api-allee",
-                "ng-zone",
-                "docker-dock"
-            ]
-        },
-        {
-            "id": "1337",
-            "name": "Java-Auffrischung",
-            "stations": [
-                "lambda-lane",
-                "mockstadt",
-                "api-allee"
-            ]
-        }
-    ],
-    "action": {
-        "link": "mailto:academy(at)atvantage.com?subject=Anfrage&body=Ich interessiere mich für eine individuelle Beratung.",
-        "description": "Beratung anfragen"
-    }
-};
+    };
 
 const lineOrder = ["42", "1010", "1024", "8080", "1337"];
 
@@ -263,7 +275,7 @@ async function initData() {
         const globalBtn = document.getElementById('global-action-btn');
         if (globalBtn) {
             globalBtn.title = activeData.action.description;
-            globalBtn.innerHTML = `${activeData.action.description} <i class="fa-solid fa-paper-plane ml-2 text-[8px]"></i>`;
+            globalBtn.innerHTML = `<span class="btn-text-content"><span class="btn-main-text">${activeData.action.title}</span><span class="action-desc-mobile">${activeData.action.description}</span></span> <i class="fa-solid fa-paper-plane ml-2 text-[8px]"></i>`;
             globalBtn.onclick = () => handleAction(activeData.action.link);
         }
     }
@@ -375,7 +387,7 @@ function openStationById(id) {
                         <div class="modal-label px-4 py-2 border rounded-lg shadow-lg text-center mb-8 md:mb-12">
                             <span class="modal-label-text font-semibold text-xs md:text-sm tracking-tight block">${s.title.replace(' (', '<br><span class="text-[9px] md:text-[10px] font-normal opacity-70">(')}</span>
                         </div>
-                        ${s.action ? `<button id="popup-action-btn" title="${s.action.description.replace(/"/g, '&quot;')}" class="atv-btn py-2.5 px-6 md:py-3 md:px-8 text-[10px] md:text-[11px] whitespace-nowrap">${s.action.description} <i class="fa-solid fa-chevron-right ml-2 text-[9px]"></i></button>` : ''}
+                        ${s.action ? `<button id="popup-action-btn" title="${s.action.description.replace(/\"/g, '&quot;')}" class="atv-btn py-2.5 px-6 md:py-3 md:px-8 text-[10px] md:text-[11px] whitespace-nowrap"><span class="btn-text-content"><span class="btn-main-text">${s.action.title}</span><span class="action-desc-mobile">${s.action.description}</span></span> <i class="fa-solid fa-chevron-right ml-2 text-[9px]"></i></button>` : ''}
                     </div>
                 </div>`;
 
