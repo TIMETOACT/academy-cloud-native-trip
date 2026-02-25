@@ -1,0 +1,84 @@
+@import 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600&family=Space+Grotesk:wght@300;400;700&display=swap';
+
+:root {
+    /* Colors */
+    --primary-color: #f97316;
+
+    /* atv-orange */
+    --primary-color-hover: #fb923c;
+    --bg-dark: #050810;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    /* Backgrounds */
+    --bg-gradient: linear-gradient(rgb(5, 8, 16, 0.88), rgb(5, 8, 16, 0.80));
+
+    /* Buttons */
+    --btn-bg: var(--primary-color);
+    --btn-text: #fff;
+    --btn-hover: var(--primary-color-hover);
+    --zoom-btn-bg: rgb(15, 23, 42, 0.95);
+    --zoom-btn-border: rgb(255, 255, 255, 0.2);
+    --zoom-btn-text: #fff;
+    --zoom-btn-hover-bg: var(--primary-color);
+    --zoom-btn-hover-border: var(--primary-color);
+
+    /* Map */
+    --map-viewport-bg: rgb(0, 0, 0, 0.1);
+    --map-border: rgb(255, 255, 255, 0.05);
+
+    /* Canvas Drawing Variables */
+    --cv-bg: #050810;
+    --cv-text: #fff;
+    --cv-text-sec: #94a3b8;
+    --cv-border: rgb(255, 255, 255, 0.7);
+    --cv-border-semi: rgb(255, 255, 255, 0.4);
+    --cv-glow: rgb(255, 255, 255, 0.8);
+
+    /* Modal / Popup */
+    --modal-backdrop: rgb(0, 0, 0, 0.85);
+    --modal-bg-color: #0f172a;
+    --modal-border: rgb(255, 255, 255, 0.1);
+    --modal-shadow: rgb(0, 0, 0, 0.9);
+    --modal-radius: 1.5rem;
+    --modal-close-color: #94a3b8;
+    --modal-close-hover: #fff;
+    --popup-title-color: var(--primary-color);
+    --popup-visual-bg: #020617;
+
+    /* Modal Station Indicator */
+    --modal-dot-outer-border: rgb(255, 255, 255, 0.7);
+    --modal-dot-outer-bg: #050810;
+    --modal-dot-inner-bg: #fff;
+    --modal-label-bg: #050810;
+    --modal-label-border: rgb(255, 255, 255, 0.2);
+    --modal-label-text: #fff;
+
+    /* Taxi Note */
+    --taxi-note-bg: rgb(249, 115, 22, 0.04);
+    --taxi-note-border-color: rgb(249, 115, 22, 0.1);
+
+    /* Canvas Tooltip */
+    --tooltip-bg: rgb(15, 23, 42, 0.95);
+    --tooltip-text: #fff;
+    --tooltip-border: rgb(255, 255, 255, 0.1);
+
+    /* Fonts */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* Print Layout */
+    --print-text-primary: #444;
+    --print-text-secondary: #333;
+    --print-border: #eee;
+}
+
+/* Custom CSS fixes for Utility classes dependent on theme */
+.text-orange-600 {
+    color: var(--primary-color) !important;
+}
+
+[class~="text-orange-500/80"] {
+    color: var(--primary-color) !important;
+}

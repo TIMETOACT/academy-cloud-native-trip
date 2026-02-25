@@ -1,0 +1,50 @@
+name: Lint HTML & CSS
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install linters
+        run: |
+          npm install -g htmlhint stylelint stylelint-config-standard
+
+      - name: Lint HTML
+        run: htmlhint "**/*.html"
+
+      - name: Create stylelint config
+        run: |
+          cat << 'EOF' > .stylelintrc.json
+          {
+            "extends": "stylelint-config-standard",
+            "rules": {
+              "import-notation": "string",
+              "alpha-value-notation": "number",
+              "color-function-notation": "legacy",
+              "selector-class-pattern": null,
+              "shorthand-property-no-redundant-values": null,
+              "selector-id-pattern": null,
+              "no-descending-specificity": null
+            }
+          }
+          EOF
+
+      - name: Lint CSS
+        run: stylelint "**/*.css"
