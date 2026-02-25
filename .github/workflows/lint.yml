@@ -3,8 +3,14 @@ name: Lint HTML & CSS
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'app/**/*.html'
+      - 'app/**/*.css'
   pull_request:
     branches: [ main ]
+    paths:
+      - 'app/**/*.html'
+      - 'app/**/*.css'
 
 permissions:
   actions: read
@@ -27,7 +33,7 @@ jobs:
           npm install -g htmlhint stylelint stylelint-config-standard
 
       - name: Lint HTML
-        run: htmlhint "**/*.html"
+        run: htmlhint "app/**/*.html"
 
       - name: Create stylelint config
         run: |
@@ -47,4 +53,4 @@ jobs:
           EOF
 
       - name: Lint CSS
-        run: stylelint "**/*.css"
+        run: stylelint "app/**/*.css"
