@@ -310,10 +310,6 @@ function draw() {
     activeData.lines.forEach(line => {
         const col = getLineColor(line.id);
         ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        const p1_start = coordinateMap[line.stations[0]], p2_start = coordinateMap[line.stations[1]];
-        const dirKeyStart = getDirectionKey(p1_start, p2_start);
-        const startBundle = getBundle(line.stations[0], dirKeyStart, false);
-        const startOff = startBundle.length > 1 ? (lineOrder.indexOf(line.id) - (lineOrder.length - 1) / 2) * lineGap : 0;
         for (let i = 0; i < line.stations.length - 1; i++) {
             const s1 = line.stations[i], s2 = line.stations[i + 1], p1 = coordinateMap[s1], p2 = coordinateMap[s2];
             if (!p1 || !p2) continue;
@@ -321,14 +317,15 @@ function draw() {
             ctx.beginPath();
             if (i === 0) {
                 // calculate dynamic starting line offset extending upwards
-                const index = lineOrder.indexOf(line.id);
-                // default base extension distance
+                // only among lines that ACTUALLY start at this station
+                const linesStartingHere = activeData.lines.filter(l => l.stations[0] === line.stations[0]).map(l => l.id);
+                const startIndex = linesStartingHere.indexOf(line.id);
                 let ext = 40;
-                if (index > -1) {
-                    ext += index * 35; // staggers the starting points individually
+                if (startIndex > -1) {
+                    ext += startIndex * 35; // staggers only lines sharing the same start station
                 }
-                ctx.moveTo(p1.x * w + startOff, p1.y * h + startOff - ext);
-                ctx.lineTo(p1.x * w + startOff, p1.y * h + startOff);
+                ctx.moveTo(p1.x * w + offOut, p1.y * h + offOut - ext);
+                ctx.lineTo(p1.x * w + offOut, p1.y * h + offOut);
                 ctx.lineTo(p1.x * w, p1.y * h);
             } else ctx.moveTo(p1.x * w, p1.y * h);
             ctx.lineTo(p1.x * w + offOut, p1.y * h + offOut);
@@ -339,16 +336,19 @@ function draw() {
     activeData.lines.forEach(line => {
         const col = getLineColor(line.id);
         const p1 = coordinateMap[line.stations[0]]; if (!p1) return;
-        const p2 = coordinateMap[line.stations[1]];
-        const dirKey = getDirectionKey(p1, p2), startBundle = getBundle(line.stations[0], dirKey, false);
-        const startOff = startBundle.length > 1 ? (lineOrder.indexOf(line.id) - (lineOrder.length - 1) / 2) * lineGap : 0;
+
+        // Match the line's starting offset for the label
+        const offOut = getLocalOffset(line.id, line.stations[0], line.stations[1], false);
+
         // Calculate the same dynamic extension for the label
-        const index = lineOrder.indexOf(line.id);
+        const linesStartingHere = activeData.lines.filter(l => l.stations[0] === line.stations[0]).map(l => l.id);
+        const startIndex = linesStartingHere.indexOf(line.id);
         let ext = 40;
-        if (index > -1) {
-            ext += index * 35;
+        if (startIndex > -1) {
+            ext += startIndex * 35;
         }
-        const tx = p1.x * w + startOff, ty = p1.y * h + startOff - ext;
+
+        const tx = p1.x * w + offOut, ty = p1.y * h + offOut - ext;
         ctx.save(); ctx.font = 'bold 11px Space Grotesk'; const bw = ctx.measureText(line.id).width + 10; ctx.fillStyle = cBg; ctx.strokeStyle = col; ctx.lineWidth = 1.5; fillRoundRect(tx - bw / 2, ty - 8, bw, 16, 3); ctx.fillStyle = cText; ctx.textAlign = 'center'; ctx.fillText(line.id, tx, ty + 4); ctx.restore();
     });
     activeData.stations.forEach(s => {
