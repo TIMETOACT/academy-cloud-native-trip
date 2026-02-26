@@ -50,8 +50,11 @@ You need a static file server to run this project locally. You can use tools lik
 
    **Option C: Using Docker (NGINX)**
    ```bash
-   # Build the Docker image
+   # Build the Docker image (DockerHub will be used as default base image registry)
    docker build -t academy-cloud-native-trip .
+
+   # Build with a custom base image registry (e.g., your company's mirror/registry)
+   docker build --build-arg DOCKER_REGISTRY=my-custom-registry.com -t academy-cloud-native-trip .
 
    # Run the Docker container on port 8080
    docker run --rm -p 8080:80 academy-cloud-native-trip
