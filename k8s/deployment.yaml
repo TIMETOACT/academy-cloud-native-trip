@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-native-trip
+  labels:
+    app: cloud-native-trip
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-native-trip
+  template:
+    metadata:
+      labels:
+        app: cloud-native-trip
+    spec:
+      imagePullSecrets:
+        - name: cloud-native-trip-pull-secret
+      containers:
+        - name: web
+          image: ${IMAGE_NAME}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3

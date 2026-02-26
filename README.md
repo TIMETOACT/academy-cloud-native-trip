@@ -58,3 +58,7 @@ You need a static file server to run this project locally. You can use tools lik
    ```
 
 2. Open your browser and navigate to `http://localhost:8080` (if not already opened automatically).
+
+## Kubernetes & OpenShift Deployment
+
+To deploy this application to Kubernetes or OpenShift, please refer to the [k8s/README.md](k8s/README.md) for installation files and detailed instructions.

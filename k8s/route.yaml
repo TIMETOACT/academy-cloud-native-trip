@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: cloud-native-trip
+  labels:
+    app: cloud-native-trip
+spec:
+  to:
+    kind: Service
+    name: cloud-native-trip
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

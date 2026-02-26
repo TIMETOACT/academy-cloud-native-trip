@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cloud-native-trip
+  labels:
+    app: cloud-native-trip
+  annotations:
+    # Add any required annotations for your ingress controller (e.g., nginx)
+    # nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: cloud-native-trip.local # Replace with your actual domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cloud-native-trip
+                port:
+                  number: 80
